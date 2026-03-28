@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DRN UK — Research & White Papers</title>
+  <meta name="description" content="Research, white papers and publications — Digital Resilience Network UK" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#051428;--panel:#062438;--accent:#f6c84c;--accent-2:#2fb0ff;--muted:#9fb0c1;--max-width:1200px}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;color:#eaf6ff;background:var(--bg);-webkit-font-smoothing:antialiased}
+   /* ---- BACKGROUND-ONLY (paste this in place of your current body / #bg-video / #bg-overlay rules) ---- */
+
+/* keep your :root as-is above — this only changes the visual background layers */
+body{
+  /* only background/visual properties — no spacing or layout changes */
+  background: linear-gradient(180deg, var(--bg), #021222);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* animated layered blue underlay (fixed, doesn't affect layout or spacing) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(47,176,255,0.14), transparent 12%),
+    radial-gradient(circle at 82% 78%, rgba(47,176,255,0.06), transparent 18%),
+    linear-gradient(180deg, rgba(5,20,40,0.70), rgba(2,8,22,0.85));
+  filter: saturate(1.06) contrast(1.02);
+  transform-origin:center;
+  will-change:transform, opacity;
+  animation: bgFloat 20s ease-in-out infinite;
+  backdrop-filter: blur(2px); /* purely visual */
+}
+
+/* faint sheen/highlight layer */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle at 35% 30%, rgba(47,176,255,0.06), transparent 6%),
+    radial-gradient(circle at 70% 65%, rgba(246,200,76,0.02), transparent 12%);
+  mix-blend-mode: screen;
+  opacity:0.95;
+  transform: translateZ(0);
+}
+
+/* gentle floating animation for the layered background */
+@keyframes bgFloat{
+  0%   { transform: scale(1) translateY(0) translateX(0); }
+  50%  { transform: scale(1.03) translateY(-2%) translateX(1.5%); }
+  100% { transform: scale(1) translateY(0) translateX(0); }
+}
+
+/* background video — only visual adjustments (opacity/filter) so blue layers show through */
+#bg-video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-4;
+  transform-origin:center center;
+  transition:transform 900ms cubic-bezier(.2,.9,.2,1);
+  opacity:0.55; /* lower so the blue layers remain visible */
+  filter: saturate(0.92) contrast(0.95) brightness(0.95);
+}
+
+/* overlay tint for video / static fallback */
+#bg-overlay{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(3,18,36,0.28), rgba(1,6,18,0.55)),
+    radial-gradient(circle at 20% 10%, rgba(47,176,255,0.06), transparent 12%);
+  mix-blend-mode: overlay;
+}
+
+/* optional subtle noise — purely visual, fixed, doesn't change spacing */
+.noise {
+  pointer-events:none;
+  position: fixed;
+  inset:0;
+  z-index:-1;
+  opacity:0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><filter id='g'><feTurbulence baseFrequency='0.8' numOctaves='1' stitchTiles='stitch' /><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='0.8' fill='%23000' /></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* responsive tweak only for animation speed (no layout change) */
+@media (max-width:720px){
+  body::before{ animation-duration:28s; }
+}
+    a, a:visited { text-decoration:none;color:inherit }
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+
+    .chev{font-size:12px;opacity:0.8}
+
+    .cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031422;font-weight:800;border:0;box-shadow:0 8px 30px rgba(246,200,76,0.12);transition:transform .18s,box-shadow .18s}
+    .btn-ghost{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#d8eefc}
+
+    .hero{padding:44px 0}
+    .hero h2{font-family:Merriweather,serif;font-size:34px;margin:6px 0}
+    .hero p{color:var(--muted);max-width:72ch}
+
+    .two-col{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 30px rgba(2,8,14,0.6)}
+    .lead{color:var(--muted);max-width:66ch}
+
+    .types{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .type{padding:10px 12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03)}
+
+    .pub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:16px}
+    .pub{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 30px rgba(2,8,14,0.6);display:flex;flex-direction:column;min-height:220px}
+    .pub img{width:100%;height:130px;object-fit:cover;border-radius:8px}
+    .muted{color:var(--muted)}
+
+    .detail-panel{margin-top:18px;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 12px 30px rgba(2,8,14,0.6)}
+
+    footer.site-foot{padding:42px 0 80px;background:linear-gradient(180deg,#001022, rgba(0,8,20,0.2));border-top:1px solid rgba(255,255,255,0.03)}
+    .foot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+    @media (max-width:1060px){.two-col{grid-template-columns:1fr}.pub-grid{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.mobile-toggle{display:inline-block}}
+    @media (max-width:700px){.pub-grid{grid-template-columns:1fr}}
+ main .pub,
+    main .card,
+    main .s-card,
+    main .detail-panel,
+    main .aside .card,
+    #pub-modal > div /* improve modal inner surface */ {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+
+      /* subtle, colder glass base that reads well over the dark moving video */
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.022), rgba(255,255,255,0.006)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' fill='rgba(255,255,255,0.006)'/></svg>");
+      background-blend-mode: overlay;
+      border: 1px solid rgba(255,255,255,0.06);
+      
+      /* stronger frosted effect but balanced with saturation/contrast */
+      backdrop-filter: blur(14px) saturate(130%) contrast(1.03);
+      -webkit-backdrop-filter: blur(14px) saturate(130%) contrast(1.03);
+
+      /* soft inner sheen + outer depth */
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.035),
+        0 14px 40px rgba(2,8,14,0.62);
+      transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s, background .18s;
+    }
+
+    /* slightly tighter radius on small cards where necessary */
+    main .pub img { border-radius: 8px; display:block; }
+
+    /* rim / inner highlight to read as glass edge */
+    main .pub::before,
+    main .card::before,
+    main .s-card::before,
+    main .detail-panel::before,
+    main .aside .card::before,
+    #pub-modal > div::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+
+      /* very subtle inner highlight on top-left and soft vignette elsewhere */
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        inset 0 -20px 40px rgba(0,0,0,0.14),
+        0 0 40px rgba(47,176,255,0.015);
+      mix-blend-mode: screen;
+      opacity: 0.98;
+    }
+
+    /* gentle lift on hover with a fresher glass look */
+    main .pub:hover,
+    main .card:hover,
+    main .s-card:hover,
+    main .detail-panel:hover,
+    main .aside .card:hover,
+    #pub-modal > div:hover {
+      transform: translateY(-8px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.045),
+        0 34px 80px rgba(2,8,14,0.7);
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.032), rgba(255,255,255,0.01)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' fill='rgba(255,255,255,0.007)'/></svg>");
+    }
+
+    /* brighter top highlight band for clearer "glass" reading on larger cards */
+    main .card::after,
+    main .pub::after,
+    main .s-card::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      top: 0;
+      height: 18%;
+      transform: translateY(-50%) rotate(-1deg);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.00));
+      opacity: 0.6;
+      pointer-events: none;
+      filter: blur(8px);
+      mix-blend-mode: overlay;
+    }
+
+    /* detail panel: slightly denser so text sits clearly */
+    main .detail-panel {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.028), rgba(255,255,255,0.008));
+      border: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(16px) saturate(120%) contrast(1.05);
+      -webkit-backdrop-filter: blur(16px) saturate(120%) contrast(1.05);
+      box-shadow: 0 18px 50px rgba(2,8,14,0.66);
+    }
+
+    /* subtle texture on images so they don't "float" awkwardly over glass */
+    main .pub img {
+      box-shadow: 0 8px 30px rgba(2,8,14,0.45);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* search input: clearer inner glass */
+    main .search input {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.002));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 2px 10px rgba(255,255,255,0.02), 0 8px 24px rgba(2,8,14,0.45);
+      backdrop-filter: blur(10px) saturate(110%);
+      -webkit-backdrop-filter: blur(10px) saturate(110%);
+    }
+
+    /* modal inner panel — make it read like a thicker frosted sheet */
+    #pub-modal > div {
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.07) !important;
+      backdrop-filter: blur(16px) saturate(125%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(125%) !important;
+      box-shadow: 0 40px 100px rgba(2,8,14,0.75) !important;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.028), rgba(255,255,255,0.006)) !important;
+    }
+
+    /* ensure focus states remain visible on interactive elements inside main */
+    main .btn:focus,
+    main .ghost:focus,
+    main [data-action]:focus,
+    main button:focus,
+    main a:focus {
+      outline: 3px solid rgba(47,176,255,0.14);
+      outline-offset: 3px;
+    }
+
+    /* responsive tweaks: slightly reduce blur on small screens for performance/readability */
+    @media (max-width:700px) {
+      main .pub,
+      main .card,
+      main .s-card,
+      main .detail-panel,
+      main .aside .card,
+      #pub-modal > div {
+        backdrop-filter: blur(10px) saturate(115%);
+        -webkit-backdrop-filter: blur(10px) saturate(115%);
+      }
+      main .pub:hover,
+      main .card:hover,
+      main .s-card:hover {
+        transform: translateY(-6px);
+      }
+    }
+
+    /* respects prefers-reduced-transparency: reduce heavy glass effects for accessibility */
+    @media (prefers-reduced-transparency: reduce) {
+      main .pub,
+      main .card,
+      main .s-card,
+      main .detail-panel,
+      main .aside .card,
+      #pub-modal > div {
+        background-image: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 10px 30px rgba(2,8,14,0.6);
+      }
+    }
+    .hidden{opacity:0;transform:translateY(10px);pointer-events:none}
+     main .pub,
+    main .card,
+    main .s-card,
+    main .detail-panel,
+    main .aside .card,
+    #pub-modal > div /* improve modal inner surface */ {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+
+      /* subtle, colder glass base that reads well over the dark moving video */
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.022), rgba(255,255,255,0.006)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' fill='rgba(255,255,255,0.006)'/></svg>");
+      background-blend-mode: overlay;
+      border: 1px solid rgba(255,255,255,0.06);
+      
+      /* stronger frosted effect but balanced with saturation/contrast */
+      backdrop-filter: blur(14px) saturate(130%) contrast(1.03);
+      -webkit-backdrop-filter: blur(14px) saturate(130%) contrast(1.03);
+
+      /* soft inner sheen + outer depth */
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.035),
+        0 14px 40px rgba(2,8,14,0.62);
+      transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s, background .18s;
+    }
+
+    /* slightly tighter radius on small cards where necessary */
+    main .pub img { border-radius: 8px; display:block; }
+
+    /* rim / inner highlight to read as glass edge */
+    main .pub::before,
+    main .card::before,
+    main .s-card::before,
+    main .detail-panel::before,
+    main .aside .card::before,
+    #pub-modal > div::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+
+      /* very subtle inner highlight on top-left and soft vignette elsewhere */
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        inset 0 -20px 40px rgba(0,0,0,0.14),
+        0 0 40px rgba(47,176,255,0.015);
+      mix-blend-mode: screen;
+      opacity: 0.98;
+    }
+
+    /* gentle lift on hover with a fresher glass look */
+    main .pub:hover,
+    main .card:hover,
+    main .s-card:hover,
+    main .detail-panel:hover,
+    main .aside .card:hover,
+    #pub-modal > div:hover {
+      transform: translateY(-8px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.045),
+        0 34px 80px rgba(2,8,14,0.7);
+      background-image:
+        linear-gradient(180deg, rgba(255,255,255,0.032), rgba(255,255,255,0.01)),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><rect width='40' height='40' fill='rgba(255,255,255,0.007)'/></svg>");
+    }
+
+    /* brighter top highlight band for clearer "glass" reading on larger cards */
+    main .card::after,
+    main .pub::after,
+    main .s-card::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      top: 0;
+      height: 18%;
+      transform: translateY(-50%) rotate(-1deg);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.00));
+      opacity: 0.6;
+      pointer-events: none;
+      filter: blur(8px);
+      mix-blend-mode: overlay;
+    }
+
+    /* detail panel: slightly denser so text sits clearly */
+    main .detail-panel {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.028), rgba(255,255,255,0.008));
+      border: 1px solid rgba(255,255,255,0.07);
+      backdrop-filter: blur(16px) saturate(120%) contrast(1.05);
+      -webkit-backdrop-filter: blur(16px) saturate(120%) contrast(1.05);
+      box-shadow: 0 18px 50px rgba(2,8,14,0.66);
+    }
+
+    /* subtle texture on images so they don't "float" awkwardly over glass */
+    main .pub img {
+      box-shadow: 0 8px 30px rgba(2,8,14,0.45);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* search input: clearer inner glass */
+    main .search input {
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.002));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 2px 10px rgba(255,255,255,0.02), 0 8px 24px rgba(2,8,14,0.45);
+      backdrop-filter: blur(10px) saturate(110%);
+      -webkit-backdrop-filter: blur(10px) saturate(110%);
+    }
+
+    /* modal inner panel — make it read like a thicker frosted sheet */
+    #pub-modal > div {
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.07) !important;
+      backdrop-filter: blur(16px) saturate(125%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(125%) !important;
+      box-shadow: 0 40px 100px rgba(2,8,14,0.75) !important;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.028), rgba(255,255,255,0.006)) !important;
+    }
+
+    /* ensure focus states remain visible on interactive elements inside main */
+    main .btn:focus,
+    main .ghost:focus,
+    main [data-action]:focus,
+    main button:focus,
+    main a:focus {
+      outline: 3px solid rgba(47,176,255,0.14);
+      outline-offset: 3px;
+    }
+
+    /* responsive tweaks: slightly reduce blur on small screens for performance/readability */
+    @media (max-width:700px) {
+      main .pub,
+      main .card,
+      main .s-card,
+      main .detail-panel,
+      main .aside .card,
+      #pub-modal > div {
+        backdrop-filter: blur(10px) saturate(115%);
+        -webkit-backdrop-filter: blur(10px) saturate(115%);
+      }
+      main .pub:hover,
+      main .card:hover,
+      main .s-card:hover {
+        transform: translateY(-6px);
+      }
+    }
+
+    /* respects prefers-reduced-transparency: reduce heavy glass effects for accessibility */
+    @media (prefers-reduced-transparency: reduce) {
+      main .pub,
+      main .card,
+      main .s-card,
+      main .detail-panel,
+      main .aside .card,
+      #pub-modal > div {
+        background-image: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: 0 10px 30px rgba(2,8,14,0.6);
+      }
+    }
+     /* hero */
+    .hero{padding:44px 0}
+    .hero h2{font-family:Merriweather,serif;font-size:34px;margin:6px 0}
+    .hero p{color:var(--muted);max-width:72ch}
+
+    /* controls */
+    .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+    .search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px}
+    .search input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));color:#eaf6ff}
+    .filters{display:flex;gap:8px}
+    .ghost{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#d8eefc}
+    .btn{padding:8px 12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031422;font-weight:700}
+
+    /* publications grid */
+    .pub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .pub{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 30px rgba(2,8,14,0.6);display:flex;flex-direction:column;min-height:260px}
+    .pub img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .pub h4{margin:10px 0 6px}
+    .muted{color:var(--muted)}
+
+    /* empty-like states reworked */
+    .notice{padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));color:var(--muted)}
+
+    /* two-column layout */
+    .two-col{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .aside .card{padding:12px}
+
+    /* detail view (inline panel) */
+    .detail-panel{margin-top:18px;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 12px 30px rgba(2,8,14,0.6)}
+
+    /* sections for roundtables / programmes / toolkits / reading */
+    .section-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+    .s-card{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));min-height:120px}
+
+    /* events list */
+    .events{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+    .event{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:12px;align-items:center}
+/* ================================
+   Tablet (iPad) media queries
+   Target: 601px — 1024px
+   NOTE: intentionally does NOT change #bg-video
+   ================================ */
+@media (min-width: 601px) and (max-width: 1024px) {
+  :root { --max-width: 980px; --panel-radius: 12px; }
+
+  .wrap {
+    max-width: var(--max-width);
+    padding: 20px 18px;
+  }
+
+  /* header & nav */
+  .nav-inner { padding: 10px 0; gap: 12px; }
+  .brand img { width: 48px; height: 48px; }
+  .brand h1 { font-size: 15px; }
+  .nav-links { gap: 8px; }
+  .nav-links > li > a { padding: 8px 12px; font-size: 14px; border-radius: 10px; }
+
+  /* hero */
+  .hero { padding: 32px 0; }
+  .hero h2 { font-size: 30px; line-height:1.05; }
+  .hero p { max-width: 56ch; }
+
+  /* main layout */
+  .two-col { grid-template-columns: 1fr 320px; gap: 16px; }
+  .pub-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .pub { min-height: 220px; padding: 12px; }
+
+  /* cards and sections */
+  .card, .pub, .detail-panel, .s-card { padding: 14px; border-radius: var(--panel-radius); }
+  .types { gap: 10px; }
+  .types .type { padding: 8px 10px; }
+
+  /* controls and search */
+  .controls { gap: 10px; }
+  .search input { min-width: 200px; padding: 10px 12px; }
+
+  /* aside */
+  aside { width: auto; }
+  .aside .card { padding: 12px; }
+
+  /* footer adaptations (tablet) — use !important to win */
+  footer.site-foot { padding: 56px 0 92px !important; background: linear-gradient(180deg,#000814,rgba(0,8,20,0.24)) !important; border-top: 1px solid rgba(255,255,255,0.04) !important; }
+  .foot-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 18px !important; }
+
+  /* reduce heavy shadows (perf) */
+  .card, .pub, .detail-panel { box-shadow: 0 18px 48px rgba(2,8,14,0.48); }
+}
+
+/* ================================
+   Phone (mobile) media queries
+   Target: up to 600px
+   IMPORTANT: DO NOT modify #bg-video here
+   ================================ */
+@media (max-width: 600px) {
+ 
+  /* hero */
+  .hero { padding: 18px 0; }
+  .hero h2 { font-size: 22px; margin-bottom:6px; }
+  .hero p { font-size: 14px; max-width: 100%; }
+
+  /* stack layout, show subscribe/aside first for conversions */
+  .two-col { grid-template-columns: 1fr !important; gap: 12px !important; }
+  aside { order: -1; position: static; top: auto; }
+
+  /* publications grid -> single column */
+  .pub-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+  .pub { min-height: auto; display: flex; flex-direction: column; padding: 12px; gap:8px; }
+
+  /* reduce image height, keep good aspect */
+  .pub img { height: 120px !important; }
+
+  /* controls: stacked, larger tappable inputs */
+  .controls { display: flex; flex-direction: column; gap: 10px; }
+  .search { width: 100%; }
+  .search input { width: 100%; padding: 12px; font-size: 15px; border-radius: 10px; }
+
+  /* cards & detail panel */
+  .card, .detail-panel, .s-card { padding: 12px; border-radius: var(--panel-radius); box-shadow: 0 10px 28px rgba(2,8,14,0.36); }
+
+  /* buttons: full width where appropriate on mobile */
+  .btn, .cta { width: 100%; padding: 12px 14px; border-radius: 12px; display:inline-flex; justify-content:center; }
+
+  /* pub action row — make buttons stackable */
+  .pub > div[style*="display:flex"] { flex-direction: column; gap: 8px; align-items: stretch; }
+
+  /* aside cards compress */
+  .aside .card { padding: 12px; }
+
+  /* footer: single column and important overrides */
+  footer.site-foot { padding: 36px 0 56px !important; background: linear-gradient(180deg,#000814,rgba(0,8,20,0.24)) !important; border-top: 1px solid rgba(255,255,255,0.04) !important; }
+  .foot-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+  .foot-grid img { width: 48px !important; height: 48px !important; }
+  footer.site-foot .muted { font-size: 14px !important; color: var(--muted) !important; }
+  footer.site-foot .foot-grid > div > h4 { font-size: 15px !important; }
+
+  /* performance & visuals: reduce heavy pseudo overlays on small screens */
+  main .pub::after, main .card::after, main .detail-panel::after { opacity: 0.45 !important; filter: blur(6px) !important; }
+  main .pub, main .card, main .detail-panel { transition: none !important; }
+
+  /* tap target accessibility */
+  .btn-ghost, .btn, .cta, .mobile-toggle { min-height: 44px !important; }
+
+  /* keep background video rules untouched — we intentionally do not hide or alter #bg-video */
+}
+
+    /* background video */
+    #bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform-origin:center center;transition:transform 900ms cubic-bezier(.2,.9,.2,1)}
+    #bg-overlay{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,10,20,0.35), rgba(0,6,18,0.6));z-index:-1;pointer-events:none}
+/* Fix: stack Roundtables & Briefings vertically on phones and tidy borders */
+@media (max-width: 600px) {
+  /* Target the inline-grid inside #briefings and force a single-column stack */
+  #briefings > div {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-flow: row !important;
+    gap: 12px !important;
+    margin-top: 12px !important;
+  }
+
+  /* Make each card full-width and visually separated (no side borders) */
+  #briefings > div .card {
+    border-left: none !important;
+    border-right: none !important;
+    border-radius: 10px !important;
+    padding: 12px !important;
+    box-shadow: 0 10px 26px rgba(2,8,14,0.36) !important;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.004)) !important;
+  }
+
+  /* Use a single thin separator between stacked cards (clean, avoids double borders) */
+  #briefings > div .card + .card {
+    border-top: 1px solid rgba(255,255,255,0.04) !important;
+    margin-top: 0 !important; /* gap handles spacing */
+  }
+
+  /* Optional: tighten spacing inside the cards on small screens */
+  #briefings > div .card h4,
+  #briefings > div .card .muted,
+  #briefings > div .card p {
+    margin-bottom: 8px !important;
+    line-height: 1.35 !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- Background video (looping) - replace src with your MP4/WebM file -->
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="images/17235-280035997.mp4" type="video/mp4">
+  </video>
+  <div id="bg-overlay"></div><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Digital Resilience Network UK (Nav Demo)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#051428; --panel:#062438; --accent:#f6c84c; --accent-2:#2fb0ff;
+      --muted:#9fb0c1; --text:#eaf6ff; --glass:rgba(255,255,255,0.03); --max-width:1180px;
+      --radius:14px;
+      --nav-height:72px;
+      --mobile-menu-width:320px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;color:var(--text);background:linear-gradient(180deg,var(--bg),#021222);-webkit-font-smoothing:antialiased}
+    a, a:visited{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:18px 20px}
+
+    /* ========== HEADER + NAV ========== */
+    header.site-header{
+      position:sticky;
+      top:0;
+      z-index:120;
+      background:linear-gradient(180deg, rgba(5,20,40,0.75), rgba(5,20,40,0.35));
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:12px 18px;
+      max-width:var(--max-width);
+      margin:0 auto;
+      height:var(--nav-height);
+    }
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.06);box-shadow:0 6px 18px rgba(2,8,14,0.6)}
+    .brand h1{font-family:Merriweather,serif;margin:0;font-size:16px}
+    .brand small{display:block;color:var(--muted);font-size:12px}
+
+    nav.primary { display:flex; align-items:center; gap:16px; flex:1; }
+
+    /* Desktop nav links */
+    .nav-links {
+      display:flex;
+      gap:6px;
+      align-items:center;
+      margin-left:8px;
+    }
+    .nav-links li { list-style:none; position:relative; }
+    .nav-links > li > a {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      color:#d8eefc;
+    }
+    .nav-links > li:hover > a { background: rgba(255,255,255,0.03); }
+    .nav-links .dropdown {
+      position:absolute;
+      left:0;
+      top:calc(100% + 8px);
+      min-width:220px;
+      padding:10px;
+      border-radius:10px;
+      background:#07141c;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 18px 40px rgba(0,0,0,0.6);
+      visibility:hidden; opacity:0; transform:translateY(-6px);
+      transition:opacity .18s, transform .18s, visibility .01s .18s;
+      z-index:50;
+    }
+    .nav-links li.open > .dropdown,
+    .nav-links li:focus-within > .dropdown {
+      visibility:visible; opacity:1; transform:translateY(0); transition-delay:0s;
+    }
+    .nav-links .dropdown a { display:block; padding:8px 10px; border-radius:8px; color:var(--text); font-weight:600; }
+    .nav-links .dropdown a:hover { background: rgba(255,255,255,0.03); }
+
+    .header-cta { display:flex;align-items:center;gap:10px; margin-left:auto; }
+    .cta{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031422;font-weight:800;border:0;box-shadow:0 8px 30px rgba(246,200,76,0.12)}
+    .btn-ghost{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#d8eefc;backdrop-filter:blur(6px)}
+
+    /* Mobile toggle (hamburger) */
+    .mobile-toggle {
+      display:none; /* shown by media queries */
+      background:transparent;
+      border:0;
+      padding:8px;
+      gap:6px;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      color:var(--text);
+      border-radius:10px;
+      transition:background .18s, transform .12s;
+    }
+    .mobile-toggle:focus { outline:2px solid rgba(47,176,255,0.18); }
+    .hamburger {
+      width:28px; height:18px; display:inline-block; position:relative;
+    }
+    .hamburger span {
+      position:absolute; left:0; right:0; height:2px; background:var(--text); border-radius:2px; transition:transform .18s ease, opacity .12s ease, top .18s;
+    }
+    .hamburger span:nth-child(1){ top:0 }
+    .hamburger span:nth-child(2){ top:8px }
+    .hamburger span:nth-child(3){ top:16px }
+
+    /* Active state (when menu open) */
+    .mobile-toggle.open .hamburger span:nth-child(1){ transform:translateY(8px) rotate(45deg); top:8px; }
+    .mobile-toggle.open .hamburger span:nth-child(2){ opacity:0; }
+    .mobile-toggle.open .hamburger span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); top:8px; }
+
+    /* Mobile Menu (slide-in from right) */
+    .mobile-backdrop {
+      position:fixed; inset:0; background:rgba(2,6,12,0.46); opacity:0; visibility:hidden; transition:opacity .22s; z-index:140;
+    }
+    .mobile-backdrop.visible { opacity:1; visibility:visible; }
+
+    #mobile-menu {
+      position:fixed;
+      top:0;
+      right:0;
+      height:100%;
+      width:var(--mobile-menu-width);
+      max-width:100%;
+      background:linear-gradient(180deg, rgba(3,12,20,0.98), rgba(4,18,30,0.98));
+      transform:translateX(110%);
+      transition:transform .28s cubic-bezier(.2,.9,.2,1);
+      z-index:150;
+      display:flex;
+      flex-direction:column;
+      padding:20px;
+      gap:12px;
+      box-shadow:-30px 0 60px rgba(0,0,0,0.6);
+      border-left:1px solid rgba(255,255,255,0.03);
+    }
+    #mobile-menu.open { transform:translateX(0); }
+
+    #mobile-menu .top-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .mobile-close { background:transparent; border:0; color:var(--text); font-size:22px; padding:8px; cursor:pointer; border-radius:8px; }
+    .mobile-close:focus { outline:2px solid rgba(47,176,255,0.18); }
+
+    .mobile-links { display:flex; flex-direction:column; gap:6px; margin-top:6px; overflow:auto; padding-bottom:24px; }
+    .mobile-links a, .mobile-links button {
+      display:flex; align-items:center; gap:8px; width:100%;
+      padding:12px 10px; border-radius:10px; text-align:left; color:var(--text); background:transparent; border:0; cursor:pointer; font-weight:700;
+    }
+    .mobile-links a:hover, .mobile-links button:hover { background: rgba(255,255,255,0.03); }
+
+    .mobile-cta { margin-top:auto; display:flex; flex-direction:column; gap:10px; }
+    .mobile-cta .btn { width:100%; justify-content:center; }
+
+    .mobile-submenu { display:none; flex-direction:column; gap:6px; padding-left:8px; margin-top:6px; }
+    .mobile-sub-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:12px 10px; border-radius:10px; background:transparent; color:var(--text); border:0; font-weight:700; cursor:pointer; }
+    .mobile-sub-toggle[aria-expanded="true"] + .mobile-submenu { display:flex; }
+
+    /* small screens: hide desktop links and show toggle */
+    @media (max-width: 1024px) {
+      .nav-links { display:none; }
+      .header-cta { display:none; }
+      .mobile-toggle { display:inline-flex; }
+    }
+
+    /* Tablet specific tweaks */
+    @media (min-width: 601px) and (max-width: 1024px) {
+      :root { --mobile-menu-width:420px; }
+      .brand img { width:44px; height:44px; }
+    }
+
+    /* Desktop: show desktop nav; hide mobile toggle (default) */
+    @media (min-width: 1025px) {
+      .mobile-toggle { display:none; }
+      .mobile-backdrop, #mobile-menu { display:none; }
+    }
+
+    /* tiny adjustments for tiny phones */
+    @media (max-width:420px){
+      #mobile-menu { width:100%; }
+    }
+
+    /* tiny utilities */
+    .sr-only { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+  </style>
+</head>
+<body>
+  <!-- HEADER / NAV -->
+  <header class="site-header" role="banner" aria-label="Main header">
+    <div class="nav-inner" role="navigation" aria-label="Primary navigation">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand">
+          <img src="images/logo.png" alt="DRN UK" />
+          <div style="line-height:1">
+            <h1 style="margin:0;font-size:15px">Digital Resilience Network UK</h1>
+
+          </div>
+        </div>
+      </div>
+
+      <nav class="primary" aria-label="Main menu">
+        <!-- Desktop / tablet links -->
+        <ul class="nav-links" role="menubar" aria-hidden="false">
+        <li class="has-submenu" role="none">
+  <a href="index.html#home" role="menuitem" aria-haspopup="true" aria-expanded="false">Home ▾</a>
+  <div class="dropdown" role="menu" aria-label="Home submenu">
+    <a href="index.html#about" role="menuitem">Who we are</a>
+    <a href="index.html#leadership" role="menuitem">Leadership & Advisory</a>
+  </div>
+</li>
+
+          <li class="has-submenu" role="none">
+            <a href="#work" role="menuitem" aria-haspopup="true" aria-expanded="false">What we do ▾</a>
+            <div class="dropdown" role="menu" aria-label="What we do submenu">
+              <a href="Research-white-papers.html" role="menuitem">Research & White Papers</a>
+              <a href="Roundtables_Briefings.html" role="menuitem">Roundtables & Briefings</a>
+              <a href="Programmes_Initiatives.html" role="menuitem">Programmes & Initiatives</a>
+                <a href="policies.html" role="menuitem">Policies & Privacy</a>
+            </div>
+          </li>
+
+          <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
+          <li role="none"><a href="event.html" role="menuitem">Events</a></li>
+          <li role="none"><a href="join.html" role="menuitem">Join</a></li>
+        </ul>
+
+        <!-- Desktop CTA area (visible on wide screens) -->
+        <div class="header-cta" aria-hidden="false">
+          <a class="btn-ghost" href="contact.html">Contact Us</a>
+          <a class="cta" href="membership.html">Become a Member</a>
+        </div>
+
+        <!-- Mobile toggle moved to the RIGHT (after CTAs) -->
+        <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Open menu</span>
+          <span class="hamburger" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile slide-in menu + backdrop -->
+  <div class="mobile-backdrop" id="mobileBackdrop" tabindex="-1" aria-hidden="true"></div>
+
+  <aside id="mobile-menu" role="dialog" aria-label="Mobile menu" aria-hidden="true">
+    <div class="top-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="images/logo.png" alt="" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.04)"/>
+        <div>
+          <strong style="font-size:14px">Digital Resilience Network UK</strong>
+
+        </div>
+      </div>
+      <button class="mobile-close" aria-label="Close menu">✕</button>
+    </div>
+
+    <nav aria-label="Mobile primary">
+      <div class="mobile-links" role="menu">
+      <div class="mobile-item">
+  <button class="mobile-sub-toggle" aria-expanded="false">Home ▾</button>
+  <div class="mobile-submenu" role="menu">
+    <a href="index.html#about" role="menuitem">Who we are</a>
+    <a href="index.html#leadership" role="menuitem">Leadership & Advisory</a>
+  </div>
+</div>
+
+
+        <div class="mobile-item">
+          <button class="mobile-sub-toggle" aria-expanded="false">What we do ▾</button>
+          <div class="mobile-submenu" role="menu">
+            <a href="Research-white-papers.html" role="menuitem">Research & White Papers</a>
+            <a href="Roundtables_Briefings.html" role="menuitem">Roundtables & Briefings</a>
+            <a href="Programmes_Initiatives.html" role="menuitem">Programmes & Initiatives</a>
+             <a href="policies.html" role="menuitem">Policies & Privacy</a>
+          </div>
+        </div>
+
+        <a href="blog.html" role="menuitem">Blog</a>
+        <a href="event.html" role="menuitem">Events</a>
+     
+        <a href="join.html" role="menuitem">Join</a>
+
+        <!-- Make sure Contact Us + Become Member are inside mobile menu -->
+        <a href="contact.html" role="menuitem">Contact Us</a>
+      </div>
+
+      <div class="mobile-cta">
+        <a class="cta btn" href="membership.html" role="menuitem" style="text-decoration:none">Become a Member</a>
+        <a class="btn-ghost btn" href="contact.html" role="menuitem" style="text-decoration:none">Contact Us</a>
+      </div>
+    </nav>
+  </aside>
+
+
+  <script>
+    (function(){
+      const mobileToggle = document.querySelector('.mobile-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileBackdrop = document.getElementById('mobileBackdrop');
+      const mobileClose = document.querySelector('.mobile-close');
+
+      // submenus inside mobile menu
+      document.querySelectorAll('.mobile-sub-toggle').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+        });
+      });
+
+      function openMenu(){
+        mobileMenu.classList.add('open');
+        mobileBackdrop.classList.add('visible');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        mobileBackdrop.setAttribute('aria-hidden', 'false');
+        mobileToggle?.classList.add('open');
+        mobileToggle?.setAttribute('aria-expanded', 'true');
+        setTimeout(()=> {
+          const f = mobileMenu.querySelector('button, a');
+          f && f.focus();
+        }, 160);
+        document.documentElement.style.overflow = 'hidden';
+      }
+
+      function closeMenu(){
+        mobileMenu.classList.remove('open');
+        mobileBackdrop.classList.remove('visible');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        mobileBackdrop.setAttribute('aria-hidden', 'true');
+        mobileToggle?.classList.remove('open');
+        mobileToggle?.setAttribute('aria-expanded', 'false');
+        mobileToggle && mobileToggle.focus();
+        document.documentElement.style.overflow = '';
+      }
+
+      mobileToggle?.addEventListener('click', (e)=>{
+        const open = mobileMenu.classList.toggle('open');
+        mobileBackdrop.classList.toggle('visible', open);
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        mobileBackdrop.setAttribute('aria-hidden', String(!open));
+        mobileToggle.classList.toggle('open', open);
+        mobileToggle.setAttribute('aria-expanded', String(open));
+        if(open){
+          setTimeout(()=> {
+            const f = mobileMenu.querySelector('button, a');
+            f && f.focus();
+          }, 160);
+          document.documentElement.style.overflow = 'hidden';
+        } else {
+          document.documentElement.style.overflow = '';
+        }
+      });
+
+      mobileClose?.addEventListener('click', closeMenu);
+      mobileBackdrop?.addEventListener('click', closeMenu);
+
+      // close on ESC
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape' && mobileMenu.classList.contains('open')){
+          closeMenu();
+        }
+      });
+
+      // Close mobile menu if window resized to desktop (cleanup)
+      window.addEventListener('resize', ()=>{
+        if(window.innerWidth >= 1025 && mobileMenu.classList.contains('open')){
+          closeMenu();
+        }
+      });
+
+      /* Desktop menu: basic accessible open/close on click + hover */
+      document.querySelectorAll('.nav-links .has-submenu').forEach(li=>{
+        const a = li.querySelector(':scope > a');
+        const dd = li.querySelector(':scope > .dropdown');
+        let hideTimer = null;
+
+        function openNow(){
+          clearTimeout(hideTimer);
+          li.classList.add('open');
+          a && a.setAttribute('aria-expanded','true');
+        }
+        function scheduleClose(){
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(()=>{
+            li.classList.remove('open');
+            a && a.setAttribute('aria-expanded','false');
+          }, 300);
+        }
+
+        li.addEventListener('mouseenter', openNow);
+        li.addEventListener('mouseleave', scheduleClose);
+        li.addEventListener('focusin', openNow);
+        li.addEventListener('focusout', scheduleClose);
+
+        a && a.addEventListener('click', function(e){
+          const href = a.getAttribute('href') || '';
+          if(href === '#' || href.startsWith('#')){
+            e.preventDefault();
+            if(li.classList.contains('open')) scheduleClose();
+            else openNow();
+          }
+        });
+
+        dd && dd.addEventListener('mouseenter', openNow);
+        dd && dd.addEventListener('mouseleave', scheduleClose);
+      });
+
+      // close open desktop menus on outside click
+      document.addEventListener('click', (e)=>{
+        const insideAny = Array.from(document.querySelectorAll('.nav-links .has-submenu')).some(li => li.contains(e.target));
+        if(!insideAny){
+          document.querySelectorAll('.nav-links .has-submenu.open').forEach(li=>{
+            li.classList.remove('open');
+            const a = li.querySelector(':scope > a');
+            a && a.setAttribute('aria-expanded','false');
+          });
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
+
+<!-- ====== STYLES (paste after your main stylesheet) ====== -->
+<style>/* ======= Stable, overlap-dropdown (paste AFTER your other CSS) ======= */
+.nav-links li { position: relative; }
+
+/* Dropdown: always in DOM, starts hidden by visibility/opacity (no display toggling) */
+.nav-links .dropdown {
+  position: absolute !important;
+  left: 0 !important;
+
+  /* overlap the parent slightly so there's never a gap when moving pointer */
+  top: calc(100% - 6px) !important;
+  margin: 0 !important;
+
+  min-width: 260px !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+
+  /* fully opaque readable background */
+  background: #07141c !important;
+  background-color: #07141c !important;
+
+  /* keep in DOM & transition via opacity/transform */
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-6px) !important;
+
+  transition: opacity .22s cubic-bezier(.2,.9,.2,1), transform .22s cubic-bezier(.2,.9,.2,1), visibility .01s linear .22s !important;
+
+  box-shadow: 0 28px 60px rgba(2,6,12,0.9) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  z-index: 99999 !important;
+}
+
+/* Visible state */
+.nav-links li.open > .dropdown,
+.nav-links li:focus-within > .dropdown {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+  transition-delay: 0s !important; /* show immediately */
+}
+
+/* tiny invisible top overlap buffer (helps pointer movement) */
+.nav-links .dropdown::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none; /* doesn't block clicks; purely visual buffer */
+}
+
+/* links */
+.nav-links .dropdown a {
+  display: block !important;
+  padding: 10px 12px !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.nav-links .dropdown a:hover,
+.nav-links .dropdown a:focus {
+  background: rgba(255,255,255,0.04) !important;
+}
+
+/* Safety override in case parent sets blend/mix-blend-mode */
+.site-header, .site-header * {
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+
+</style><script>
+(function(){
+  const items = document.querySelectorAll('.nav-links .has-submenu');
+  if(!items || items.length === 0) return;
+
+  items.forEach(li => {
+    let hideTimer = null;
+    const anchor = li.querySelector(':scope > a');
+    const dd = li.querySelector(':scope > .dropdown');
+
+    // safety: ensure aria states present
+    if(anchor && !anchor.hasAttribute('aria-expanded')) anchor.setAttribute('aria-expanded','false');
+
+    function openNow(){
+      clearTimeout(hideTimer);
+      li.classList.add('open');
+      if(anchor) anchor.setAttribute('aria-expanded','true');
+    }
+
+    function scheduleClose(){
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        li.classList.remove('open');
+        if(anchor) anchor.setAttribute('aria-expanded','false');
+      }, 300); // longer debounce to avoid flicker (300ms)
+    }
+
+    // mouse events on li
+    li.addEventListener('mouseenter', openNow);
+    li.addEventListener('mouseleave', scheduleClose);
+
+    // support keyboard focus
+    li.addEventListener('focusin', openNow);
+    li.addEventListener('focusout', scheduleClose);
+
+    // also listen on the dropdown itself (if it exists)
+    if(dd){
+      dd.addEventListener('mouseenter', openNow);
+      dd.addEventListener('mouseleave', scheduleClose);
+    }
+
+    // if anchor is clicked (desktop), toggle open for keyboard users
+    if(anchor){
+      anchor.addEventListener('click', function(e){
+        // If user clicked a real hash link (like #about) allow normal jump.
+        // Otherwise for anchors that open menu, prevent default and toggle
+        const href = anchor.getAttribute('href') || '';
+        if(href.startsWith('#') || href === '' || href === '#'){
+          e.preventDefault();
+          if(li.classList.contains('open')) {
+            li.classList.remove('open');
+            anchor.setAttribute('aria-expanded','false');
+          } else {
+            openNow();
+          }
+        }
+      });
+    }
+  });
+
+  // Close open menus on Escape or outside click
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' || e.key === 'Esc'){
+      document.querySelectorAll('.nav-links .has-submenu.open').forEach(li => {
+        li.classList.remove('open');
+        const a = li.querySelector(':scope > a');
+        if(a) a.setAttribute('aria-expanded','false');
+      });
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    // if click is inside any .has-submenu, do nothing
+    const anyContainer = Array.from(document.querySelectorAll('.nav-links .has-submenu'));
+    let clickedInside = false;
+    anyContainer.forEach(li => {
+      if(li.contains(e.target)) clickedInside = true;
+    });
+    if(!clickedInside){
+      document.querySelectorAll('.nav-links .has-submenu.open').forEach(li => {
+        li.classList.remove('open');
+        const a = li.querySelector(':scope > a');
+        if(a) a.setAttribute('aria-expanded','false');
+      });
+    }
+  });
+
+})();
+</script>
+
+  <main class="wrap">
+    <section class="hero">
+      <h2>Research & White Papers</h2>
+      <p class="lead">Independent research and publications addressing critical digital resilience challenges facing the UK.</p>
+    </section>
+
+    <section class="two-col">
+      <div>
+         <div class="card">
+      <h3 class="section-title">Our Research Focus</h3>
+      <p class="muted lead">DRN UK produces independent, practitioner-informed research on topics critical to the UK's digital resilience. Our work is designed to be actionable — providing insights that policymakers and practitioners can apply directly.</p>
+
+      <!-- FEATURED PUBLICATION (restyled) -->
+      <div class="featured-card" role="region" aria-labelledby="featured-title" aria-describedby="featured-desc">
+        <div class="featured-media" aria-hidden="true">
+          <!-- Replace image src with your own asset if desired -->
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=60" alt="" />
+        </div>
+
+        <div class="featured-body">
+          <div class="badge">Featured Publication</div>
+          <h2 id="featured-title">UK Local Council Cyber Resilience</h2>
+          <p id="featured-desc" class="muted">
+            Our inaugural white paper examines the state of cyber resilience across UK local councils, identifying key challenges, best practices, and a roadmap for improvement. Drawing on practitioner insights and policy analysis.
+          </p>
+
+          <ul class="meta-list" aria-hidden="true">
+            <li>Format: White Paper</li>
+            <li>Audience: Local government & practitioners</li>
+          </ul>
+
+          <div class="featured-cta">
+            <a class="btn" href="#subscribe" role="button">Get Notified</a>
+            <a class="btn-ghost" href="#subscribe" role="button">Subscribe for release</a>
+            <span class="coming-soon" aria-live="polite">Coming Soon</span>
+          </div>
+        </div>
+      </div>
+      <!-- /FEATURED PUBLICATION -->
+
+      <div id="detail" class="detail-panel hidden" aria-live="polite"></div>
+    </div>
+ 
+<style>
+  :root{
+    --card-bg: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    --muted: #98a0ad;
+ 
+    --glass-border: rgba(255,255,255,0.03);
+    --shadow: 0 12px 30px rgba(2,8,14,0.6);
+    --radius: 12px;
+    --gap: 16px;
+  }
+
+  .two-col{display:grid;grid-template-columns:1fr 340px;gap:18px}
+  .card{
+    background:var(--card-bg);
+    padding:18px;border-radius:var(--radius);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--shadow);
+  }
+
+  .section-title{margin-top:0;font-size:1.125rem}
+  .lead{color:var(--muted);max-width:66ch;margin-top:8px}
+
+  /* Featured card */
+  .featured-card{
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:18px;
+    align-items:start;
+    margin-top:18px;
+    padding:14px;
+    border-radius:12px;
+    background: linear-gradient(180deg, rgba(8,12,20,0.45), rgba(6,10,16,0.35));
+    border:1px solid rgba(255,255,255,0.02);
+    box-shadow: 0 10px 24px rgba(2,8,14,0.55);
+    overflow:hidden;
+  }
+
+  .featured-media img{
+    width:100%;
+    height:100%;
+    max-height:170px;
+    object-fit:cover;
+    border-radius:10px;
+    display:block;
+    filter:contrast(1.02) saturate(1.03);
+  }
+
+  .badge{
+    display:inline-block;
+    font-size:0.75rem;
+    padding:6px 10px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.02);
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+
+  .featured-body h2{
+    margin:4px 0 8px;
+    font-size:1.125rem;
+    line-height:1.2;
+  }
+
+  .muted{color:var(--muted)}
+  .meta-list{list-style:none;padding:0;margin:8px 0 12px;color:var(--muted);font-size:0.9rem;display:flex;gap:12px;flex-wrap:wrap}
+  .meta-list li{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+
+  .featured-cta{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#4aa8ff);
+    color:#021022;text-decoration:none;font-weight:600;border:none;
+    box-shadow:0 6px 18px rgba(108,192,255,0.12);
+  }
+  .btn:focus{outline:3px solid rgba(108,192,255,0.18);outline-offset:3px}
+  .btn-ghost{display:inline-block;padding:9px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);text-decoration:none}
+  .coming-soon{margin-left:auto;color:var(--muted);font-size:0.875rem;padding-left:8px}
+
+  /* Responsive */
+  @media (max-width:880px){
+    .two-col{grid-template-columns:1fr}
+    .featured-card{grid-template-columns:1fr;grid-auto-rows:auto}
+    .featured-media img{max-height:220px}
+    .coming-soon{margin-left:0}
+  }
+
+  /* keep your existing detail panel style */
+  .detail-panel{margin-top:18px;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 12px 30px rgba(2,8,14,0.6)}
+</style>
+        
+
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="card">
+          <h4 style="margin-top:0">Stay informed</h4>
+          <p class="muted">Subscribe to be notified about publications, briefings and research outputs from DRN UK.</p>
+          <form id="subscribe" onsubmit="event.preventDefault();alert('Thanks — we will notify you when publications are available.');this.reset();" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <input type="email" placeholder="Your email address" required style="flex:1;min-width:180px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit" />
+            <button class="cta" type="submit">Subscribe</button>
+          </form>
+
+          <div style="margin-top:12px"><a class="btn-ghost" href="/join">Join the Network</a></div>
+        </div>
+
+       
+
+        <div class="card" style="margin-top:12px">
+          <h4 style="margin-top:0">Support our research</h4>
+          <p class="muted">Partner with us to fund independent, practical research.</p>
+          <a href="mailto:hello@digitalresiliencenetworkuk.org" class="btn-ghost">Contact us</a>
+        </div>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="images/logo.png" alt="DRN mark" style="width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.06)"/>
+            <div>
+              <strong>Digital Resilience Network UK</strong>
+            
+            </div>
+          </div>
+          <p class="muted" style="margin-top:12px;max-width:320px">DRN UK convenes practitioners, policymakers and community partners to design practical ways to keep public and private services running during digital disruption.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul style="padding-left:18px;margin:8px 0">
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="Research-white-papers.html">Research</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="join.html">Membership</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <ul style="padding-left:18px;margin:8px 0">
+            <li><a href="#toolkits">Toolkits</a></li>
+            <li><a href="#reading">Recommended reading</a></li>
+            <li><a href="#events">Events</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <div class="muted">Canterbury Court, Beckets View, Northampton, NN1 5NQ</div>
+          <div style="margin-top:8px"><strong>Email</strong><div class="muted"><a href="mailto:hello@digitalresiliencenetworkuk.org">hello@digitalresiliencenetworkuk.org</a></div></div>
+          <div style="margin-top:8px"><strong>Phone</strong><div class="muted"><a href="tel:+447769380286">+44 7769 380286</a></div></div>
+          <div class="muted" style="margin-top:8px">Follow us</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a href="#" class="btn-ghost" aria-label="X (Twitter)"><img src="https://img.icons8.com/ios-filled/24/ffffff/twitter.png" alt="X"/></a>
+            <a href="#" class="btn-ghost" aria-label="LinkedIn"><img src="https://img.icons8.com/ios-filled/24/ffffff/linkedin.png" alt="LinkedIn"/></a>
+            <a href="#" class="btn-ghost" aria-label="YouTube"><img src="https://img.icons8.com/ios-filled/24/ffffff/youtube-play.png" alt="YouTube"/></a>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px">
+        <div class="legal">© 2026 Digital Resilience Network UK. All rights reserved.</div>
+        <div style="display:flex;gap:12px;align-items:center">
+            <a href="policies.html#legal">Legal</a>
+  <a href="policies.html#privacy">Privacy Policy</a>
+  <a href="policies.html#cookies">Cookie Policy</a>
+  <a href="policies.html#terms">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // minimal nav behaviour (unchanged visually) — keeps dropdowns interactive
+    (function(){
+      const items = document.querySelectorAll('.nav-links .has-submenu');
+      items.forEach(li=>{
+        const a = li.querySelector(':scope > a');
+        if(a && !a.hasAttribute('aria-expanded')) a.setAttribute('aria-expanded','false');
+        li.addEventListener('mouseenter', ()=>li.classList.add('open'));
+        li.addEventListener('mouseleave', ()=>li.classList.remove('open'));
+      });
+    })();
+
+    // search across visible publication cards (simple client-side filter)
+    const q = document.getElementById('q');
+    const pubs = Array.from(document.querySelectorAll('.pub'));
+    q?.addEventListener('input', (e)=>{
+      const v = e.target.value.toLowerCase();
+      pubs.forEach(p=>{ p.style.display = (p.innerText.toLowerCase().includes(v)) ? 'flex' : 'none'; });
+    });
+
+    // view publication -> inline detail panel
+    const detail = document.getElementById('detail');
+    function showDetail(data){
+      detail.classList.remove('hidden');
+      detail.innerHTML = `<div style="display:flex;gap:12px"><img src="${data.img}" alt="cover" style="width:160px;height:110px;object-fit:cover;border-radius:8px"/><div><h4 style="margin:0">${data.title}</h4><div class="muted">${data.meta}</div><p class="muted" style="margin-top:8px">${data.summary}</p><div style="margin-top:12px"><a class=\"cta\" href=\"#\">Download</a> <a class=\"btn-ghost\" href=\"mailto:hello@digitalresiliencenetworkuk.org\">Request access</a></div></div></div>`;
+      window.scrollTo({top: detail.offsetTop - 80, behavior: 'smooth'});
+    }
+
+    document.querySelectorAll('[data-action="view-publication"]').forEach(btn=>{ btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-id');
+      const catalogue = {
+        'pub1':{title:'Resilience in Healthcare: Incident Response',meta:'Brief — Feb 2026',summary:'Practical steps to strengthen incident response across health systems — supplier coordination, playbooks and mutual aid.',img:'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=60'},
+        'pub2':{title:'Protecting Local Services: Procurement & Continuity',meta:'Report — Dec 2025',summary:'Guidance for procurement teams to identify supplier single points of failure and improve contractual continuity clauses.',img:'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=60'},
+        'pub3':{title:'Tabletop Exercise Kit',meta:'Toolkit — 2025',summary:'Facilitator notes, scenario templates and debrief structures for teams running their own exercises.',img:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=60'}
+      };
+      showDetail(catalogue[id] || {title:'Publication',meta:'—',summary:'Details available to members and partners.',img:'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=60'});
+    }); });
+
+  </script>
+</body>
+</html>

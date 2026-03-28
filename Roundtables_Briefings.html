@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DRN UK — Roundtables & Briefings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+        /* page */
+    .hero{padding:48px 0}
+    .hero h2{font-family:Merriweather,serif;font-size:36px;margin:6px 0}
+    .hero p{color:var(--muted);max-width:72ch}
+/* ---- BACKGROUND-ONLY (paste this in place of your current body / #bg-video / #bg-overlay rules) ---- */
+
+/* keep your :root as-is above — this only changes the visual background layers */
+body{
+  /* only background/visual properties — no spacing or layout changes */
+  background: linear-gradient(180deg, var(--bg), #021222);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* animated layered blue underlay (fixed, doesn't affect layout or spacing) */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(47,176,255,0.14), transparent 12%),
+    radial-gradient(circle at 82% 78%, rgba(47,176,255,0.06), transparent 18%),
+    linear-gradient(180deg, rgba(5,20,40,0.70), rgba(2,8,22,0.85));
+  filter: saturate(1.06) contrast(1.02);
+  transform-origin:center;
+  will-change:transform, opacity;
+  animation: bgFloat 20s ease-in-out infinite;
+  backdrop-filter: blur(2px); /* purely visual */
+}
+
+/* faint sheen/highlight layer */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle at 35% 30%, rgba(47,176,255,0.06), transparent 6%),
+    radial-gradient(circle at 70% 65%, rgba(246,200,76,0.02), transparent 12%);
+  mix-blend-mode: screen;
+  opacity:0.95;
+  transform: translateZ(0);
+}
+
+/* gentle floating animation for the layered background */
+@keyframes bgFloat{
+  0%   { transform: scale(1) translateY(0) translateX(0); }
+  50%  { transform: scale(1.03) translateY(-2%) translateX(1.5%); }
+  100% { transform: scale(1) translateY(0) translateX(0); }
+}
+
+/* background video — only visual adjustments (opacity/filter) so blue layers show through */
+#bg-video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-4;
+  transform-origin:center center;
+  transition:transform 900ms cubic-bezier(.2,.9,.2,1);
+  opacity:0.55; /* lower so the blue layers remain visible */
+  filter: saturate(0.92) contrast(0.95) brightness(0.95);
+}
+
+/* overlay tint for video / static fallback */
+#bg-overlay{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(3,18,36,0.28), rgba(1,6,18,0.55)),
+    radial-gradient(circle at 20% 10%, rgba(47,176,255,0.06), transparent 12%);
+  mix-blend-mode: overlay;
+}
+
+/* optional subtle noise — purely visual, fixed, doesn't change spacing */
+.noise {
+  pointer-events:none;
+  position: fixed;
+  inset:0;
+  z-index:-1;
+  opacity:0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><filter id='g'><feTurbulence baseFrequency='0.8' numOctaves='1' stitchTiles='stitch' /><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23g)' opacity='0.8' fill='%23000' /></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* responsive tweak only for animation speed (no layout change) */
+@media (max-width:720px){
+  body::before{ animation-duration:28s; }
+}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 30px rgba(2,8,14,0.6)}
+    .muted{color:var(--muted)}
+
+    .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .topic{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005))}
+
+    .cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031422;font-weight:800;border:0;box-shadow:0 8px 30px rgba(246,200,76,0.12);transition:transform .18s,box-shadow .18s}
+    .btn-ghost{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#d8eefc}
+
+    .actions{display:flex;gap:12px;margin-top:14px}
+
+    .suggest-form{margin-top:12px;display:grid;grid-template-columns:1fr 120px;gap:10px}
+    .suggest-form textarea{grid-column:1 / -1;min-height:100px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .suggest-form input, .suggest-form button{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+
+    /* icons */
+    .icon{width:28px;height:28px;flex:0 0 28px}
+
+    @media (max-width:1060px){.grid-3{grid-template-columns:repeat(2,1fr)}.topics{grid-template-columns:1fr}.nav-links{display:none}.mobile-toggle{display:inline-block}}
+    @media (max-width:700px){.grid-3{grid-template-columns:1fr}.topics{grid-template-columns:1fr}}
+ /* background video */
+    #bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform-origin:center center;transition:transform 900ms cubic-bezier(.2,.9,.2,1)}
+    #bg-overlay{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,10,20,0.35), rgba(0,6,18,0.6));z-index:-1;pointer-events:none}
+
+
+  </style>
+  </style>
+  <style>
+    :root{
+      --bg:#051428; --panel:#062438; --accent:#f6c84c; --accent-2:#2fb0ff;
+      --muted:#9fb0c1; --text:#eaf6ff; --glass:rgba(255,255,255,0.03); --max-width:1180px;
+      --radius:14px;
+      --nav-height:72px;
+      --mobile-menu-width:320px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;color:var(--text);background:linear-gradient(180deg,var(--bg),#021222);-webkit-font-smoothing:antialiased}
+    a, a:visited{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:18px 20px}
+
+    /* ========== HEADER + NAV ========== */
+    header.site-header{
+      position:sticky;
+      top:0;
+      z-index:120;
+      background:linear-gradient(180deg, rgba(5,20,40,0.75), rgba(5,20,40,0.35));
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:12px 18px;
+      max-width:var(--max-width);
+      margin:0 auto;
+      height:var(--nav-height);
+    }
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:48px;height:48px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.06);box-shadow:0 6px 18px rgba(2,8,14,0.6)}
+    .brand h1{font-family:Merriweather,serif;margin:0;font-size:16px}
+    .brand small{display:block;color:var(--muted);font-size:12px}
+
+    nav.primary { display:flex; align-items:center; gap:16px; flex:1; }
+
+    /* Desktop nav links */
+    .nav-links {
+      display:flex;
+      gap:6px;
+      align-items:center;
+      margin-left:8px;
+    }
+    .nav-links li { list-style:none; position:relative; }
+    .nav-links > li > a {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      color:#d8eefc;
+    }
+    .nav-links > li:hover > a { background: rgba(255,255,255,0.03); }
+    .nav-links .dropdown {
+      position:absolute;
+      left:0;
+      top:calc(100% + 8px);
+      min-width:220px;
+      padding:10px;
+      border-radius:10px;
+      background:#07141c;
+      border:1px solid rgba(255,255,255,0.04);
+      box-shadow:0 18px 40px rgba(0,0,0,0.6);
+      visibility:hidden; opacity:0; transform:translateY(-6px);
+      transition:opacity .18s, transform .18s, visibility .01s .18s;
+      z-index:50;
+    }
+    .nav-links li.open > .dropdown,
+    .nav-links li:focus-within > .dropdown {
+      visibility:visible; opacity:1; transform:translateY(0); transition-delay:0s;
+    }
+    .nav-links .dropdown a { display:block; padding:8px 10px; border-radius:8px; color:var(--text); font-weight:600; }
+    .nav-links .dropdown a:hover { background: rgba(255,255,255,0.03); }
+
+    .header-cta { display:flex;align-items:center;gap:10px; margin-left:auto; }
+    .cta{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031422;font-weight:800;border:0;box-shadow:0 8px 30px rgba(246,200,76,0.12)}
+    .btn-ghost{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#d8eefc;backdrop-filter:blur(6px)}
+
+    /* Mobile toggle (hamburger) */
+    .mobile-toggle {
+      display:none; /* shown by media queries */
+      background:transparent;
+      border:0;
+      padding:8px;
+      gap:6px;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      color:var(--text);
+      border-radius:10px;
+      transition:background .18s, transform .12s;
+    }
+    .mobile-toggle:focus { outline:2px solid rgba(47,176,255,0.18); }
+    .hamburger {
+      width:28px; height:18px; display:inline-block; position:relative;
+    }
+    .hamburger span {
+      position:absolute; left:0; right:0; height:2px; background:var(--text); border-radius:2px; transition:transform .18s ease, opacity .12s ease, top .18s;
+    }
+    .hamburger span:nth-child(1){ top:0 }
+    .hamburger span:nth-child(2){ top:8px }
+    .hamburger span:nth-child(3){ top:16px }
+
+    /* Active state (when menu open) */
+    .mobile-toggle.open .hamburger span:nth-child(1){ transform:translateY(8px) rotate(45deg); top:8px; }
+    .mobile-toggle.open .hamburger span:nth-child(2){ opacity:0; }
+    .mobile-toggle.open .hamburger span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); top:8px; }
+
+    /* Mobile Menu (slide-in from right) */
+    .mobile-backdrop {
+      position:fixed; inset:0; background:rgba(2,6,12,0.46); opacity:0; visibility:hidden; transition:opacity .22s; z-index:140;
+    }
+    .mobile-backdrop.visible { opacity:1; visibility:visible; }
+
+    #mobile-menu {
+      position:fixed;
+      top:0;
+      right:0;
+      height:100%;
+      width:var(--mobile-menu-width);
+      max-width:100%;
+      background:linear-gradient(180deg, rgba(3,12,20,0.98), rgba(4,18,30,0.98));
+      transform:translateX(110%);
+      transition:transform .28s cubic-bezier(.2,.9,.2,1);
+      z-index:150;
+      display:flex;
+      flex-direction:column;
+      padding:20px;
+      gap:12px;
+      box-shadow:-30px 0 60px rgba(0,0,0,0.6);
+      border-left:1px solid rgba(255,255,255,0.03);
+    }
+    #mobile-menu.open { transform:translateX(0); }
+
+    #mobile-menu .top-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .mobile-close { background:transparent; border:0; color:var(--text); font-size:22px; padding:8px; cursor:pointer; border-radius:8px; }
+    .mobile-close:focus { outline:2px solid rgba(47,176,255,0.18); }
+
+    .mobile-links { display:flex; flex-direction:column; gap:6px; margin-top:6px; overflow:auto; padding-bottom:24px; }
+    .mobile-links a, .mobile-links button {
+      display:flex; align-items:center; gap:8px; width:100%;
+      padding:12px 10px; border-radius:10px; text-align:left; color:var(--text); background:transparent; border:0; cursor:pointer; font-weight:700;
+    }
+    .mobile-links a:hover, .mobile-links button:hover { background: rgba(255,255,255,0.03); }
+
+    .mobile-cta { margin-top:auto; display:flex; flex-direction:column; gap:10px; }
+    .mobile-cta .btn { width:100%; justify-content:center; }
+
+    .mobile-submenu { display:none; flex-direction:column; gap:6px; padding-left:8px; margin-top:6px; }
+    .mobile-sub-toggle { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:12px 10px; border-radius:10px; background:transparent; color:var(--text); border:0; font-weight:700; cursor:pointer; }
+    .mobile-sub-toggle[aria-expanded="true"] + .mobile-submenu { display:flex; }
+
+    /* small screens: hide desktop links and show toggle */
+    @media (max-width: 1024px) {
+      .nav-links { display:none; }
+      .header-cta { display:none; }
+      .mobile-toggle { display:inline-flex; }
+    }
+
+    /* Tablet specific tweaks */
+    @media (min-width: 601px) and (max-width: 1024px) {
+      :root { --mobile-menu-width:420px; }
+      .brand img { width:44px; height:44px; }
+    }
+
+    /* Desktop: show desktop nav; hide mobile toggle (default) */
+    @media (min-width: 1025px) {
+      .mobile-toggle { display:none; }
+      .mobile-backdrop, #mobile-menu { display:none; }
+    }
+
+    /* tiny adjustments for tiny phones */
+    @media (max-width:420px){
+      #mobile-menu { width:100%; }
+    }
+
+    /* tiny utilities */
+    .sr-only { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+  </style>
+</head>
+<body>
+  
+  <!-- Background video (looping) - replace src with your MP4/WebM file -->
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="images/17235-280035997.mp4" type="video/mp4">
+  </video>
+  <div id="bg-overlay"></div>
+  <!-- HEADER / NAV -->
+  <header class="site-header" role="banner" aria-label="Main header">
+    <div class="nav-inner" role="navigation" aria-label="Primary navigation">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="brand">
+          <img src="images/logo.png" alt="DRN UK" />
+          <div style="line-height:1">
+            <h1 style="margin:0;font-size:15px">Digital Resilience Network UK</h1>
+  
+          </div>
+        </div>
+      </div>
+
+      <nav class="primary" aria-label="Main menu">
+        <!-- Desktop / tablet links -->
+        <ul class="nav-links" role="menubar" aria-hidden="false">
+        <li class="has-submenu" role="none">
+  <a href="index.html#home" role="menuitem" aria-haspopup="true" aria-expanded="false">Home ▾</a>
+  <div class="dropdown" role="menu" aria-label="Home submenu">
+    <a href="index.html#about" role="menuitem">Who we are</a>
+    <a href="index.html#leadership" role="menuitem">Leadership & Advisory</a>
+  </div>
+</li>
+
+
+          <li class="has-submenu" role="none">
+            <a href="#work" role="menuitem" aria-haspopup="true" aria-expanded="false">What we do ▾</a>
+            <div class="dropdown" role="menu" aria-label="What we do submenu">
+              <a href="Research-white-papers.html" role="menuitem">Research & White Papers</a>
+              <a href="Roundtables_Briefings.html" role="menuitem">Roundtables & Briefings</a>
+              <a href="Programmes_Initiatives.html" role="menuitem">Programmes & Initiatives</a>
+                <a href="policies.html" role="menuitem">Policies & Privacy</a>
+            </div>
+          </li>
+
+          <li role="none"><a href="blog.html" role="menuitem">Blog</a></li>
+          <li role="none"><a href="event.html" role="menuitem">Events</a></li>
+          <li role="none"><a href="join.html" role="menuitem">Join</a></li>
+        </ul>
+
+        <!-- Desktop CTA area (visible on wide screens) -->
+        <div class="header-cta" aria-hidden="false">
+          <a class="btn-ghost" href="contact.html">Contact Us</a>
+          <a class="cta" href="membership.html">Become a Member</a>
+        </div>
+
+        <!-- Mobile toggle moved to the RIGHT (after CTAs) -->
+        <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Open menu</span>
+          <span class="hamburger" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile slide-in menu + backdrop -->
+  <div class="mobile-backdrop" id="mobileBackdrop" tabindex="-1" aria-hidden="true"></div>
+
+  <aside id="mobile-menu" role="dialog" aria-label="Mobile menu" aria-hidden="true">
+    <div class="top-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="images/logo.png" alt="" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.04)"/>
+        <div>
+          <strong style="font-size:14px">Digital Resilience Network UK</strong>
+
+        </div>
+      </div>
+      <button class="mobile-close" aria-label="Close menu">✕</button>
+    </div>
+
+    <nav aria-label="Mobile primary">
+      <div class="mobile-links" role="menu">
+      <div class="mobile-item">
+  <button class="mobile-sub-toggle" aria-expanded="false">Home ▾</button>
+  <div class="mobile-submenu" role="menu">
+    <a href="index.html#about" role="menuitem">Who we are</a>
+    <a href="index.html#leadership" role="menuitem">Leadership & Advisory</a>
+  </div>
+</div>
+
+
+        <div class="mobile-item">
+          <button class="mobile-sub-toggle" aria-expanded="false">What we do ▾</button>
+          <div class="mobile-submenu" role="menu">
+            <a href="Research-white-papers.html" role="menuitem">Research & White Papers</a>
+            <a href="Roundtables_Briefings.html" role="menuitem">Roundtables & Briefings</a>
+            <a href="Programmes_Initiatives.html" role="menuitem">Programmes & Initiatives</a>
+             <a href="policies.html" role="menuitem">Policies & Privacy</a>
+          </div>
+        </div>
+
+        <a href="blog.html" role="menuitem">Blog</a>
+        <a href="event.html" role="menuitem">Events</a>
+      
+        <a href="join.html" role="menuitem">Join</a>
+
+        <!-- Make sure Contact Us + Become Member are inside mobile menu -->
+        <a href="contact.html" role="menuitem">Contact Us</a>
+      </div>
+
+      <div class="mobile-cta">
+        <a class="cta btn" href="membership.html" role="menuitem" style="text-decoration:none">Become a Member</a>
+        <a class="btn-ghost btn" href="contact.html" role="menuitem" style="text-decoration:none">Contact Us</a>
+      </div>
+    </nav>
+  </aside>
+
+
+  <script>
+    (function(){
+      const mobileToggle = document.querySelector('.mobile-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileBackdrop = document.getElementById('mobileBackdrop');
+      const mobileClose = document.querySelector('.mobile-close');
+
+      // submenus inside mobile menu
+      document.querySelectorAll('.mobile-sub-toggle').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+        });
+      });
+
+      function openMenu(){
+        mobileMenu.classList.add('open');
+        mobileBackdrop.classList.add('visible');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        mobileBackdrop.setAttribute('aria-hidden', 'false');
+        mobileToggle?.classList.add('open');
+        mobileToggle?.setAttribute('aria-expanded', 'true');
+        setTimeout(()=> {
+          const f = mobileMenu.querySelector('button, a');
+          f && f.focus();
+        }, 160);
+        document.documentElement.style.overflow = 'hidden';
+      }
+
+      function closeMenu(){
+        mobileMenu.classList.remove('open');
+        mobileBackdrop.classList.remove('visible');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        mobileBackdrop.setAttribute('aria-hidden', 'true');
+        mobileToggle?.classList.remove('open');
+        mobileToggle?.setAttribute('aria-expanded', 'false');
+        mobileToggle && mobileToggle.focus();
+        document.documentElement.style.overflow = '';
+      }
+
+      mobileToggle?.addEventListener('click', (e)=>{
+        const open = mobileMenu.classList.toggle('open');
+        mobileBackdrop.classList.toggle('visible', open);
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        mobileBackdrop.setAttribute('aria-hidden', String(!open));
+        mobileToggle.classList.toggle('open', open);
+        mobileToggle.setAttribute('aria-expanded', String(open));
+        if(open){
+          setTimeout(()=> {
+            const f = mobileMenu.querySelector('button, a');
+            f && f.focus();
+          }, 160);
+          document.documentElement.style.overflow = 'hidden';
+        } else {
+          document.documentElement.style.overflow = '';
+        }
+      });
+
+      mobileClose?.addEventListener('click', closeMenu);
+      mobileBackdrop?.addEventListener('click', closeMenu);
+
+      // close on ESC
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape' && mobileMenu.classList.contains('open')){
+          closeMenu();
+        }
+      });
+
+      // Close mobile menu if window resized to desktop (cleanup)
+      window.addEventListener('resize', ()=>{
+        if(window.innerWidth >= 1025 && mobileMenu.classList.contains('open')){
+          closeMenu();
+        }
+      });
+
+      /* Desktop menu: basic accessible open/close on click + hover */
+      document.querySelectorAll('.nav-links .has-submenu').forEach(li=>{
+        const a = li.querySelector(':scope > a');
+        const dd = li.querySelector(':scope > .dropdown');
+        let hideTimer = null;
+
+        function openNow(){
+          clearTimeout(hideTimer);
+          li.classList.add('open');
+          a && a.setAttribute('aria-expanded','true');
+        }
+        function scheduleClose(){
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(()=>{
+            li.classList.remove('open');
+            a && a.setAttribute('aria-expanded','false');
+          }, 300);
+        }
+
+        li.addEventListener('mouseenter', openNow);
+        li.addEventListener('mouseleave', scheduleClose);
+        li.addEventListener('focusin', openNow);
+        li.addEventListener('focusout', scheduleClose);
+
+        a && a.addEventListener('click', function(e){
+          const href = a.getAttribute('href') || '';
+          if(href === '#' || href.startsWith('#')){
+            e.preventDefault();
+            if(li.classList.contains('open')) scheduleClose();
+            else openNow();
+          }
+        });
+
+        dd && dd.addEventListener('mouseenter', openNow);
+        dd && dd.addEventListener('mouseleave', scheduleClose);
+      });
+
+      // close open desktop menus on outside click
+      document.addEventListener('click', (e)=>{
+        const insideAny = Array.from(document.querySelectorAll('.nav-links .has-submenu')).some(li => li.contains(e.target));
+        if(!insideAny){
+          document.querySelectorAll('.nav-links .has-submenu.open').forEach(li=>{
+            li.classList.remove('open');
+            const a = li.querySelector(':scope > a');
+            a && a.setAttribute('aria-expanded','false');
+          });
+        }
+      });
+
+    })();
+  </script>
+  
+  <main class="wrap">
+    <section class="hero">
+      <h2>Roundtables & Briefings</h2>
+      <p>Convening practitioners and policymakers for focused discussion and knowledge exchange on UK digital resilience.</p>
+    </section>
+
+    <section>
+      <div class="card">
+        <h3 style="margin-top:0">Convening the Community</h3>
+        <p class="muted">DRN UK brings together diverse voices from across the digital resilience ecosystem. Our roundtables and briefings create space for candid discussion, knowledge sharing, and collaborative problem-solving.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <img class="icon" src="https://img.icons8.com/ios-filled/50/2fb0ff/conference-call.png" alt="Practitioner roundtables" loading="lazy"/>
+              <div>
+                <strong>Practitioner Roundtables</strong>
+                <div class="muted">Invitation-only sessions where cybersecurity professionals share experiences, challenges, and solutions in a confidential setting.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <img class="icon" src="https://img.icons8.com/ios-filled/50/f6c84c/document.png" alt="Policy briefings" loading="lazy"/>
+              <div>
+                <strong>Policy Briefings</strong>
+                <div class="muted">Targeted sessions that bring practitioner insights to policymakers and help translate policy developments for the practitioner community.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <img class="icon" src="https://img.icons8.com/ios-filled/50/8fd0a3/idea.png" alt="Expert briefings" loading="lazy"/>
+              <div>
+                <strong>Expert Briefings</strong>
+                <div class="muted">Sessions featuring subject matter experts on specific topics, from emerging threats to innovative resilience approaches.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="margin-top:18px">Participate in our conversations</h4>
+        <p class="muted">Join DRN UK to receive invitations to our roundtables and briefings, and connect with the UK's digital resilience community.</p>
+        <div class="actions">
+          <a class="cta" href="/join">Join the Network</a>
+          <button class="btn-ghost" id="open-suggest">Suggest a Topic</button>
+        </div>
+
+        <div id="suggest-panel" style="display:none;margin-top:12px">
+          <form class="suggest-form" id="suggest-form">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <textarea name="topic" placeholder="Suggest a topic or brief description" required></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end;grid-column:1 / -1">
+              <button type="button" class="btn-ghost" id="suggest-cancel">Cancel</button>
+              <button type="submit" class="cta">Send suggestion</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+
+    </section>
+  </main>
+
+  <!-- Footer left intact (can add details but not change nav) -->
+  <style id="footer-styles">footer.site-foot{padding:48px 0;background:linear-gradient(180deg,#001022,rgba(0,8,20,0.55));border-top:1px solid rgba(255,255,255,0.06);color:#cfeaf8;margin-top:40px}
+.site-foot .wrap{max-width:var(--max-width);margin:0 auto;padding:0 24px}
+.site-foot .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;align-items:start}
+.site-foot h4{margin:0 0 8px;font-size:15px}
+.site-foot .brand-row{display:flex;gap:12px;align-items:center}
+.site-foot .brand-row img{width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.06)}
+.site-foot .newsletter{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(255,255,255,0.006));border:1px solid rgba(255,255,255,0.04)}
+.site-foot .newsletter input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+.site-foot .newsletter button{margin-top:8px}
+.site-foot .social{display:flex;gap:8px;margin-top:8px}
+.site-foot .social a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04)}
+.site-foot .legal{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.site-foot a:focus{outline:3px solid rgba(47,176,255,0.14);outline-offset:3px}
+@media(max-width:800px){.site-foot .foot-grid{grid-template-columns:1fr;}.site-foot .legal{flex-direction:column;align-items:flex-start}}
+</style>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <img src="images/logo.png" alt="DRN mark" style="width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.06)"/>
+            <div>
+              <strong>Digital Resilience Network UK</strong>
+            
+            </div>
+          </div>
+          <p class="muted" style="margin-top:12px;max-width:320px">DRN UK convenes practitioners, policymakers and community partners to design practical ways to keep public and private services running during digital disruption.</p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul style="padding-left:18px;margin:8px 0">
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="Research-white-papers.html">Research</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="join.html">Membership</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <ul style="padding-left:18px;margin:8px 0">
+            <li><a href="#toolkits">Toolkits</a></li>
+            <li><a href="#reading">Recommended reading</a></li>
+            <li><a href="#events">Events</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <div class="muted">Canterbury Court, Beckets View, Northampton, NN1 5NQ</div>
+          <div style="margin-top:8px"><strong>Email</strong><div class="muted"><a href="mailto:hello@digitalresiliencenetworkuk.org">hello@digitalresiliencenetworkuk.org</a></div></div>
+          <div style="margin-top:8px"><strong>Phone</strong><div class="muted"><a href="tel:+447769380286">+44 7769 380286</a></div></div>
+          <div class="muted" style="margin-top:8px">Follow us</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a href="#" class="btn-ghost" aria-label="X (Twitter)"><img src="https://img.icons8.com/ios-filled/24/ffffff/twitter.png" alt="X"/></a>
+            <a href="#" class="btn-ghost" aria-label="LinkedIn"><img src="https://img.icons8.com/ios-filled/24/ffffff/linkedin.png" alt="LinkedIn"/></a>
+            <a href="#" class="btn-ghost" aria-label="YouTube"><img src="https://img.icons8.com/ios-filled/24/ffffff/youtube-play.png" alt="YouTube"/></a>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px">
+        <div class="legal">© 2026 Digital Resilience Network UK. All rights reserved.</div>
+        <div style="display:flex;gap:12px;align-items:center">
+           <a href="policies.html#legal">Legal</a>
+  <a href="policies.html#privacy">Privacy Policy</a>
+  <a href="policies.html#cookies">Cookie Policy</a>
+  <a href="policies.html#terms">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+<!-- ====== STYLES (paste after your main stylesheet) ====== -->
+<style>/* ======= Stable, overlap-dropdown (paste AFTER your other CSS) ======= */
+.nav-links li { position: relative; }
+
+/* Dropdown: always in DOM, starts hidden by visibility/opacity (no display toggling) */
+.nav-links .dropdown {
+  position: absolute !important;
+  left: 0 !important;
+
+  /* overlap the parent slightly so there's never a gap when moving pointer */
+  top: calc(100% - 6px) !important;
+  margin: 0 !important;
+
+  min-width: 260px !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+
+  /* fully opaque readable background */
+  background: #07141c !important;
+  background-color: #07141c !important;
+
+  /* keep in DOM & transition via opacity/transform */
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-6px) !important;
+
+  transition: opacity .22s cubic-bezier(.2,.9,.2,1), transform .22s cubic-bezier(.2,.9,.2,1), visibility .01s linear .22s !important;
+
+  box-shadow: 0 28px 60px rgba(2,6,12,0.9) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  z-index: 99999 !important;
+}
+
+/* Visible state */
+.nav-links li.open > .dropdown,
+.nav-links li:focus-within > .dropdown {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+  transition-delay: 0s !important; /* show immediately */
+}
+
+/* tiny invisible top overlap buffer (helps pointer movement) */
+.nav-links .dropdown::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none; /* doesn't block clicks; purely visual buffer */
+}
+
+/* links */
+.nav-links .dropdown a {
+  display: block !important;
+  padding: 10px 12px !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.nav-links .dropdown a:hover,
+.nav-links .dropdown a:focus {
+  background: rgba(255,255,255,0.04) !important;
+}
+
+/* Safety override in case parent sets blend/mix-blend-mode */
+.site-header, .site-header * {
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+
+</style><script>
+(function(){
+  const items = document.querySelectorAll('.nav-links .has-submenu');
+  if(!items || items.length === 0) return;
+
+  items.forEach(li => {
+    let hideTimer = null;
+    const anchor = li.querySelector(':scope > a');
+    const dd = li.querySelector(':scope > .dropdown');
+
+    // safety: ensure aria states present
+    if(anchor && !anchor.hasAttribute('aria-expanded')) anchor.setAttribute('aria-expanded','false');
+
+    function openNow(){
+      clearTimeout(hideTimer);
+      li.classList.add('open');
+      if(anchor) anchor.setAttribute('aria-expanded','true');
+    }
+
+    function scheduleClose(){
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        li.classList.remove('open');
+        if(anchor) anchor.setAttribute('aria-expanded','false');
+      }, 300); // longer debounce to avoid flicker (300ms)
+    }
+
+    // mouse events on li
+    li.addEventListener('mouseenter', openNow);
+    li.addEventListener('mouseleave', scheduleClose);
+
+    // support keyboard focus
+    li.addEventListener('focusin', openNow);
+    li.addEventListener('focusout', scheduleClose);
+
+    // also listen on the dropdown itself (if it exists)
+    if(dd){
+      dd.addEventListener('mouseenter', openNow);
+      dd.addEventListener('mouseleave', scheduleClose);
+    }
+
+    // if anchor is clicked (desktop), toggle open for keyboard users
+    if(anchor){
+      anchor.addEventListener('click', function(e){
+        // If user clicked a real hash link (like #about) allow normal jump.
+        // Otherwise for anchors that open menu, prevent default and toggle
+        const href = anchor.getAttribute('href') || '';
+        if(href.startsWith('#') || href === '' || href === '#'){
+          e.preventDefault();
+          if(li.classList.contains('open')) {
+            li.classList.remove('open');
+            anchor.setAttribute('aria-expanded','false');
+          } else {
+            openNow();
+          }
+        }
+      });
+    }
+  });
+
+  // Close open menus on Escape or outside click
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' || e.key === 'Esc'){
+      document.querySelectorAll('.nav-links .has-submenu.open').forEach(li => {
+        li.classList.remove('open');
+        const a = li.querySelector(':scope > a');
+        if(a) a.setAttribute('aria-expanded','false');
+      });
+    }
+  });
+
+  document.addEventListener('click', function(e){
+    // if click is inside any .has-submenu, do nothing
+    const anyContainer = Array.from(document.querySelectorAll('.nav-links .has-submenu'));
+    let clickedInside = false;
+    anyContainer.forEach(li => {
+      if(li.contains(e.target)) clickedInside = true;
+    });
+    if(!clickedInside){
+      document.querySelectorAll('.nav-links .has-submenu.open').forEach(li => {
+        li.classList.remove('open');
+        const a = li.querySelector(':scope > a');
+        if(a) a.setAttribute('aria-expanded','false');
+      });
+    }
+  });
+
+})();
+</script>
+
+  <!-- ========== IMPROVEMENTS (non-destructive) ========== -->
+  <style>
+  :root{ --glass-blur:12px; --glass-sheen:0.08; --glass-contrast:0.08; --panel-radius:14px; }
+
+  /* CORE: stronger, crisper glass surfaces for cards, topics and controls */
+  .card, .topic, .btn-ghost, input, select, textarea {
+    position:relative;
+    background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.006));
+    border: 1px solid rgba(255,255,255,var(--glass-contrast));
+    border-radius: calc(var(--panel-radius));
+    backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+    box-shadow: 0 28px 70px rgba(2,8,14,0.55), inset 0 1px 0 rgba(255,255,255,0.02);
+    transition: transform .36s cubic-bezier(.2,.9,.2,1), box-shadow .36s, background .36s;
+    overflow: visible;
+  }
+
+  /* ambient sheen and soft gradients for depth */
+  .card::before, .topic::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: calc(var(--panel-radius) + 1px);
+    pointer-events: none;
+    background: radial-gradient(600px 180px at 10% 8%, rgba(47,176,255,0.06), transparent 10%), radial-gradient(400px 140px at 90% 82%, rgba(246,200,76,0.04), transparent 10%);
+    mix-blend-mode: screen;
+    opacity: var(--glass-sheen);
+    transition: opacity .5s ease, transform .5s ease;
+    transform: translateY(0);
+    z-index: 0;
+  }
+
+  /* inner rim for glass edge */
+  .card::after, .topic::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), inset 0 -10px 30px rgba(0,0,0,0.24);
+    mix-blend-mode: normal;
+    z-index: 1;
+  }
+
+  /* ensure content sits above pseudo layers */
+  .card > *, .topic > * { position: relative; z-index: 2 }
+
+  /* hover/focus lift: accentuate sheen + depth */
+  .card:hover, .topic:hover, .card:focus-within, .topic:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 40px 100px rgba(2,8,14,0.7);
+  }
+  .card:hover::before, .topic:hover::before { opacity: calc(var(--glass-sheen) * 1.8); transform: translateY(-6px); }
+
+  /* tone down busy backgrounds on small screens */
+  @media (max-width:700px) {
+    .card::before, .topic::before { display:none }
+  }
+
+  /* inputs and controls: readable glass */
+  input, select, textarea {
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.003));
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: inset 0 6px 18px rgba(0,0,0,0.28);
+    padding:14px;
+    transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease;
+  }
+  input:focus, select:focus, textarea:focus{
+    outline: none;
+    border-color: rgba(47,176,255,0.95);
+    box-shadow: 0 18px 50px rgba(47,176,255,0.06), inset 0 1px 0 rgba(255,255,255,0.02);
+    transform: translateY(-3px);
+  }
+
+  /* CTA balance */
+  .cta{box-shadow: 0 18px 48px rgba(47,176,255,0.08), 0 8px 20px rgba(246,200,76,0.12)}
+  .btn-ghost{background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));}
+
+  /* Topics icons: keep white + place in chip */
+  .topics .icon{filter: grayscale(1) brightness(0) invert(1) contrast(120%); width:36px;height:36px;flex:0 0 36px}
+  .topic{align-items:center}
+
+  /* icon chip backing */
+  .topic .icon{background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); padding:6px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center;}
+
+
+  /* stagger reveal helper (initial state is inlined earlier) */
+  .reveal{opacity:1;transform:none}
+
+  /* accessibility: prefers-reduced-transparency */
+  @media (prefers-reduced-transparency: reduce){
+    .card, .topic, .btn-ghost, input, select, textarea { backdrop-filter: none !important; box-shadow: 0 18px 40px rgba(2,8,14,0.72) !important }
+    .card::before, .topic::before { display:none }
+  }
+  </style>
+
+</body>
+</html>
